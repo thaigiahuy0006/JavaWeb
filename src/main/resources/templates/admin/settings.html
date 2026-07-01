@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cài đặt trang - Admin</title>
+    <th:block th:replace="~{admin/fragments :: admin-links}"></th:block>
+</head>
+<body class="bg-light">
+<div th:replace="~{admin/fragments :: admin-header}"></div>
+
+<div class="container-fluid" id="main-content">
+    <div class="row">
+        <div class="col-lg-10 ms-auto p-4 overflow-hidden">
+            <h3 class="mb-4">CÀI ĐẶT TRANG</h3>
+
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <h5 class="card-title m-0">Thiết lập chung</h5>
+                        <button type="button" class="btn btn-dark shadow-none btn-sm">
+                            <i class="bi bi-pencil-square"></i> Sửa
+                        </button>
+                    </div>
+                    <h6 class="card-subtitle mb-1 fw-bold">Tiêu đề trang</h6>
+                    <p class="card-text">VietChill - Du Lịch Tuyệt Vời</p>
+
+                    <h6 class="card-subtitle mb-1 fw-bold mt-3">Mô tả ngắn (About us)</h6>
+                    <p class="card-text">Trải nghiệm du lịch đáng nhớ cùng những tour chất lượng cao.</p>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <h5 class="card-title m-0">Trạng thái Website</h5>
+                        <div class="form-check form-switch">
+                            <input class="form-check-input shadow-none" type="checkbox" id="shutdown-toggle">
+                        </div>
+                    </div>
+                    <p class="card-text">
+                        Không cho phép khách hàng đặt Tour khi bật chế độ này (Sử dụng khi bảo trì hệ thống).
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<th:block th:replace="~{admin/fragments :: admin-scripts}"></th:block>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${article.title} + ' - VietChill'">Chi tiết khám phá</title>
+
+    <th:block th:replace="~{fragments/links :: user-links}"></th:block>
+    <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&display=swap" rel="stylesheet">
+
+    <style>
+        :root { --primary-color: #2ec1ac; --text-color: #333; }
+        body { background-color: #f4f4f4; font-family: 'Lato', sans-serif; }
+        .article-banner { height: 50vh; background-size: cover; background-position: center; position: relative; display: flex; align-items: flex-end; margin-top: -80px; padding-top: 80px; }
+        .article-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.8)); }
+        .article-title-container { position: relative; z-index: 2; width: 100%; padding-bottom: 40px; }
+        .article-title { font-family: 'Kaushan Script', cursive; font-size: 4rem; color: white; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); }
+        .content-container { background: white; padding: 40px; border-radius: 15px; margin-top: -50px; position: relative; z-index: 3; box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1); }
+        .article-heading { font-weight: bold; font-size: 1.8rem; margin-top: 30px; margin-bottom: 15px; color: var(--text-color); }
+        .article-text { font-size: 1.1rem; line-height: 1.8; color: #555; text-align: justify; margin-bottom: 20px; }
+        .article-img { width: 100%; border-radius: 10px; margin: 20px 0; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); }
+        .sidebar-card { border: none; background: white; border-radius: 15px; overflow: hidden; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); transition: transform 0.3s; }
+        .sidebar-card:hover { transform: translateY(-5px); }
+        .sidebar-img { height: 150px; width: 100%; object-fit: cover; }
+        .sidebar-title { font-weight: bold; font-size: 1rem; margin: 10px 15px; color: var(--text-color); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .comment-section { background: white; padding: 30px; border-radius: 15px; margin-top: 30px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); }
+        .user-comment { border-bottom: 1px solid #eee; padding: 15px 0; }
+        .user-comment:last-child { border-bottom: none; }
+        .comment-avatar { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; }
+    </style>
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: user-header}"></div>
+
+<div class="article-banner" th:style="'background-image: url(' + ${article.banner} + ');'">
+    <div class="article-overlay"></div>
+    <div class="container article-title-container">
+        <div class="row">
+            <div class="col-lg-10 mx-auto">
+                <span class="badge bg-warning text-dark mb-2">Khám phá</span>
+                <h1 class="article-title" th:text="${article.title}">Tên bài viết</h1>
+                <div class="text-white mt-3">
+                    <i class="bi bi-calendar3 me-2"></i> Hôm nay &nbsp;|&nbsp;
+                    <i class="bi bi-person-circle me-2"></i> Admin
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container mb-5">
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="content-container">
+                <h3 class="article-heading">1. Giới thiệu</h3>
+                <p class="article-text" th:text="${article.content1}"></p>
+                <img th:src="${article.image1}" class="article-img" alt="Ảnh minh họa">
+
+                <h3 class="article-heading" th:text="${article.heading2}">Heading 2</h3>
+                <p class="article-text" th:text="${article.content2}"></p>
+                <img th:src="${article.image2}" class="article-img" alt="Ảnh minh họa">
+
+                <p class="article-text">Hãy đến và trải nghiệm vẻ đẹp tuyệt vời này ngay khi bạn có cơ hội!</p>
+            </div>
+
+            <div class="comment-section">
+                <h4 class="mb-4"><i class="bi bi-chat-square-text-fill me-2"></i>Bình luận (1)</h4>
+                <div class="alert alert-secondary" role="alert">
+                    Tính năng bình luận đang được chuyển đổi.
+                </div>
+                <div class="user-comment">
+                    <div class="d-flex align-items-start">
+                        <img th:src="@{/images/users/default.png}" class="comment-avatar me-3">
+                        <div>
+                            <h6 class="fw-bold mb-1">Người dùng mẫu <small class="text-muted fw-normal ms-2" style="font-size: 12px;">Vừa xong</small></h6>
+                            <p class="mb-1 text-secondary">Bài viết rất hữu ích!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 mt-4 mt-lg-0">
+            <div class="sticky-top" style="top: 100px; z-index: 1;">
+                <h4 class="mb-4" style="font-family: 'Kaushan Script', cursive;">Có thể bạn quan tâm</h4>
+
+                <div class="sidebar-card">
+                    <a th:href="@{/khampha_details(id=3)}" class="text-decoration-none">
+                        <img th:src="@{/images/khampha/miquang1.png}" class="sidebar-img">
+                        <div class="sidebar-title">Mì Quảng - Hương vị đặc trưng xứ Quảng</div>
+                    </a>
+                </div>
+
+                <div class="sidebar-card">
+                    <a th:href="@{/khampha_details(id=4)}" class="text-decoration-none">
+                        <img th:src="@{/images/khampha/denlong.png}" class="sidebar-img">
+                        <div class="sidebar-title">Lễ hội đèn lồng Hội An - Nét đẹp văn hóa lung linh</div>
+                    </a>
+                </div>
+
+                <div class="sidebar-card">
+                    <a th:href="@{/khampha_details(id=5)}" class="text-decoration-none">
+                        <img th:src="@{/images/khampha/langgom.jpg}" class="sidebar-img">
+                        <div class="sidebar-title">Trải nghiệm làm gốm tại làng nghề Thanh Hà</div>
+                    </a>
+                </div>
+
+                <div class="sidebar-card">
+                    <a th:href="@{/khampha_details(id=1)}" class="text-decoration-none">
+                        <img th:src="@{/images/khampha/caolaubanner.jpg}" class="sidebar-img">
+                        <div class="sidebar-title">Cao Lầu - Mỹ vị phố cổ Hội An</div>
+                    </a>
+                </div>
+
+                <div class="mt-4 text-center">
+                    <a th:href="@{/tours}" class="btn custom-bg text-white btn-sm mt-2 shadow-none">Đặt Tour Ngay</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/footer :: user-footer}"></div>
+
+</body>
+</html>

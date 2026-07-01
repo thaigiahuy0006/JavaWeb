@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://unpkg.com/swiper@7/swiper-bundle.min.css">
+
+    <th:block th:replace="~{fragments/links :: user-links}"></th:block>
+
+    <title>VietChill - Về chúng tôi</title>
+
+    <style>
+        body {
+            /* Sửa đường dẫn ảnh nền */
+            background-image: url('/images/banner/mountain.jpg');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+        }
+
+        .glass-box {
+            background-color: rgba(255, 255, 255, 0.4) !important;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 15px !important;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+    </style>
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: user-header}"></div>
+
+<div class="container mt-5" style="padding-top: 80px;">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="page-header text-center">
+                <h2 class="fw-bold h-font">VỀ CHÚNG TÔI</h2>
+                <div class="h-line bg-dark mx-auto" style="width: 100px; height: 3px;"></div>
+                <p class="mt-3 fw-bold text-dark">
+                    Sinh viên K24 - Trường Đại học Công nghệ Thông tin và Truyền thông Việt Hàn<br>
+                    <span class="fw-normal">Xây dựng website quảng bá & đặt tour du lịch</span>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row justify-content-between align-items-center">
+        <div class="col-lg-6 col-md-5 mb-4 order-lg-1 order-md-1 order-2">
+            <div class="glass-box p-4 h-100">
+                <h3 class="mb-3 fw-bold h-font">Hành trình & Kết nối</h3>
+                <p class="lh-lg">
+                    "Hạnh phúc không phải là đích đến, mà là hành trình chúng ta đi qua." <br><br>
+                    Cảm ơn bạn đã để <b>VietChill</b> trở thành một phần trong những ký ức thanh xuân rực rỡ của
+                    bạn. Chúng tôi trân trọng từng khoảnh khắc được cùng bạn khám phá vẻ đẹp, con người và văn hóa
+                    bản địa nơi đây.
+                </p>
+            </div>
+        </div>
+        <div class="col-lg-5 col-md-5 mb-4 order-lg-2 order-md-2 order-1">
+            <img th:src="@{/images/banner/avatar.jpeg}" class="w-100 rounded shadow-lg"
+                 style="border: 5px solid rgba(255,255,255,0.7);">
+        </div>
+    </div>
+</div>
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-lg-3 col-md-6 mb-4 px-4">
+            <div class="glass-box p-4 text-center box h-100">
+                <img th:src="@{/images/about/hotel.svg}" width="70px">
+                <h4 class="mt-3 fw-bold">50+ TOUR</h4>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4 px-4">
+            <div class="glass-box p-4 text-center box h-100">
+                <img th:src="@{/images/about/customers.svg}" width="70px">
+                <h4 class="mt-3 fw-bold">200+ KHÁCH</h4>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4 px-4">
+            <div class="glass-box p-4 text-center box h-100">
+                <img th:src="@{/images/about/rating.svg}" width="70px">
+                <h4 class="mt-3 fw-bold">150+ ĐÁNH GIÁ</h4>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4 px-4">
+            <div class="glass-box p-4 text-center box h-100">
+                <img th:src="@{/images/about/staff.svg}" width="70px">
+                <h4 class="mt-3 fw-bold">20+ NV</h4>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/footer :: user-footer}"></div>
+
+</body>
+</html>

@@ -1,0 +1,36 @@
+<?php session_start(); ?>
+
+<?php
+require_once('admin/inc/db_config.php');
+require_once('admin/inc/essentials.php');
+
+
+
+if (!(isset($_SESSION['login']) && $_SESSION['login'] == true)) {
+    redirect('index.php');
+}
+
+if (!isset($_SESSION['tour'])) {
+    redirect('tours.php');
+}
+
+if (isset($_POST['pay_now'])) {
+    $ORDER_ID = 'ORD_' . $_SESSION['uId'] . random_int(11111, 9999999);
+    $CUST_ID = $_SESSION['uId'];
+
+    // Lấy dữ liệu từ form
+    $frm_data = filteration($_POST);
+    $num_people = $frm_data['num_people'];
+    $price = $_SESSION['tour']['price'];
+    $total_pay = $price * $num_people;
+
+    $query1 = "INSERT INTO `booking_order`(`user_id`, `tour_id`, `start_date`, `order_id`, `booking_status`) VALUES (?,?,?,?,'pending')";
+    insert($query1, [$CUST_ID, $_SESSION['tour']['id'], $frm_data['start_date'], $ORDER_ID], 'iiss');
+
+    $booking_id = mysqli_insert_id($con);
+
+    $query2 = "INSERT INTO `booking_details`(`booking_id`, `tour_name`, `price`, `num_people`, `total_pay`, `user_name`, `phonenum`, `address`) VALUES (?,?,?,?,?,?,?,?)";
+    insert($query2, [$booking_id, $_SESSION['tour']['name'], $price, $num_people, $total_pay, $frm_data['name'], $frm_data['phonenum'], $frm_data['address']], 'isiissss');
+}
+
+redirect('payment.php?booking_id='.$booking_id);

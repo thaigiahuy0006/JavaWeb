@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <th:block th:replace="~{fragments/links :: user-links}"></th:block>
+    <title>Chi tiết Tour - VietChill</title>
+</head>
+
+<body class="bg-light">
+
+<div th:replace="~{fragments/header :: user-header}"></div>
+
+<div class="container">
+    <div class="row">
+
+        <div class="col-12 my-5 mb-4 px-4" style="padding-top: 80px;">
+            <h2 class="fw-bold" th:text="${tour.name}">Tên Tour</h2>
+            <div style="font-size: 14px;">
+                <a th:href="@{/}" class="text-secondary text-decoration-none">Trang chủ</a>
+                <span class="text-secondary"> > </span>
+                <a th:href="@{/tours}" class="text-secondary text-decoration-none">Danh sách Tour</a>
+            </div>
+        </div>
+
+        <div class="col-lg-7 col-md-12 px-4">
+            <div id="tourCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img th:src="@{'/images/tours/' + ${tour.thumbnail}}" class="d-block w-100 rounded" style="max-height: 450px; object-fit: cover;">                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5 col-md-12 px-4">
+            <div class="card mb-4 border-0 shadow-sm rounded-3">
+                <div class="card-body">
+                    <h4 th:text="${#numbers.formatInteger(tour.price, 0, 'POINT')} + ' VND / Khách'">Giá tiền</h4>
+
+                    <div class="mb-3 mt-3">
+                        <h6 class="mb-1">Thời gian:</h6>
+                        <span class="badge rounded-pill bg-light text-dark text-wrap" th:text="${tour.duration}">
+                                Thời gian
+                            </span>
+                    </div>
+
+                    <a th:href="@{/confirm_booking(id=${tour.id})}" class="btn w-100 text-white custom-bg shadow-none mb-1 fs-5 py-2 mt-3 fw-bold">
+                        Đặt ngay
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 mt-4 px-4">
+            <div class="mb-5 bg-white p-4 rounded shadow-sm">
+                <h5 class="fw-bold h-font mb-3">Mô tả chi tiết</h5>
+                <p class="lh-lg">Khám phá vẻ đẹp tuyệt vời của miền Trung cùng VietChill. Hành trình được thiết kế chi tiết, mang lại những trải nghiệm văn hóa và ẩm thực độc đáo nhất...</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div th:replace="~{fragments/footer :: user-footer}"></div>
+</body>
+</html>

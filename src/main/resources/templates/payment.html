@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh toán Tour - VietChill</title>
+    <th:block th:replace="~{fragments/links :: user-links}"></th:block>
+</head>
+<body class="bg-light d-flex align-items-center justify-content-center" style="height: 100vh;">
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card p-5 text-center shadow-lg border-0 rounded-3">
+
+                <i class="bi bi-check-circle-fill text-success" style="font-size: 5rem;"></i>
+                <h2 class="fw-bold mt-3 text-success">Thanh toán thành công!</h2>
+
+                <p class="fs-5 mt-3 text-secondary">Cảm ơn bạn đã tin tưởng VietChill.</p>
+
+                <div class="bg-light p-3 rounded text-start mt-3">
+                    <p class="mb-1"><b>Mã đơn hàng:</b> <span th:text="${order.orderId}">ORD_123</span></p>
+                    <p class="mb-1"><b>Mã giao dịch:</b> <span th:text="${order.transId}">TXN_123</span></p>
+                    <p class="mb-0"><b>Số tiền:</b> <span class="text-danger fw-bold" th:text="${#numbers.formatInteger(order.transAmt, 0, 'POINT')} + ' VND'">0 VND</span></p>
+                </div>
+
+                <p class="mt-4 text-muted" style="font-size: 14px;">
+                    <i class="bi bi-arrow-repeat spin"></i> Đang chuyển hướng về Lịch sử đặt Tour trong giây lát...
+                </p>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    setTimeout(function(){
+        // Tạm thời cho nhảy về Trang chủ, ở bước sau mình sẽ làm trang /bookings
+        window.location.href = '/';
+    }, 3000);
+</script>
+
+</body>
+</html>

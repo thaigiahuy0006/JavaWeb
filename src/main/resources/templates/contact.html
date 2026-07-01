@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <th:block th:replace="~{fragments/links :: user-links}"></th:block>
+
+    <title>VietChill - Liên hệ</title>
+
+    <style>
+        body {
+            background-image: url('/images/banner/mountain.jpg');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+        }
+
+        .glass-box {
+            background-color: rgba(255, 255, 255, 0.4) !important;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 15px !important;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        .page-header {
+            background-color: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(5px);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: user-header}"></div>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="page-header text-center shadow-sm">
+                <h2 class="fw-bold h-font">LIÊN HỆ VỚI CHÚNG TÔI</h2>
+                <div class="h-line bg-dark mx-auto" style="width: 100px; height: 3px;"></div>
+                <p class="mt-3 text-dark fw-bold">
+                    Chúng tôi luôn sẵn sàng hỗ trợ bạn! <br>
+                    <span class="fw-normal">Liên hệ ngay qua hotline, email, hoặc biểu mẫu trực tuyến.</span>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row">
+        <div class="col-lg-6 col-md-6 mb-5 px-4">
+            <div class="glass-box p-4 h-100">
+                <iframe class="w-100 rounded mb-4 shadow-sm" height="320px"
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d122691.68412613943!2d108.13600643793792!3d16.07176435985871!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3142183011e00201%3A0x6b53cb5f23d463de!2zxJDDoCBO4bq1bmcsIFZp4buHdCBOYW0!5e0!3m2!1svi!2s!4v1700000000000!5m2!1svi!2s"
+                        loading="lazy" style="border: 1px solid white;"></iframe>
+
+                <h5>Địa chỉ</h5>
+                <a href="#" target="_blank" class="d-inline-block text-decoration-none text-dark mb-2 fw-bold">
+                    <i class="bi bi-geo-alt-fill text-danger"></i> Ngũ Hành Sơn, Đà Nẵng
+                </a>
+
+                <h5 class="mt-4">Tổng đài viên</h5>
+                <a href="tel:+84123456789" class="d-inline-block mb-2 text-decoration-none text-dark fw-bold">
+                    <i class="bi bi-telephone-fill text-primary"></i> +84 123 456 789
+                </a>
+                <br>
+
+                <h5 class="mt-4">Email</h5>
+                <a href="mailto:contact@vietchill.com" class="d-inline-block text-decoration-none text-dark fw-bold">
+                    <i class="bi bi-envelope-fill text-warning"></i> contact@vietchill.com
+                </a>
+
+                <h5 class="mt-4">Theo dõi chúng tôi</h5>
+                <div class="d-flex align-items-center mt-2">
+                    <a href="#" class="d-inline-block text-dark fs-4 me-3"><i class="bi bi-facebook text-primary"></i></a>
+                    <a href="#" class="d-inline-block text-dark fs-4 me-3"><i class="bi bi-instagram text-danger"></i></a>
+                    <a href="#" class="d-inline-block text-dark fs-4"><i class="bi bi-twitter text-info"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 col-md-6 mb-5 px-4">
+            <div class="glass-box p-4 h-100">
+                <form th:action="@{/contact}" method="POST">
+                    <h5 class="fw-bold h-font text-uppercase">Gửi tin nhắn</h5>
+                    <div class="mt-3">
+                        <label class="form-label fw-bold">Tên của bạn</label>
+                        <input name="name" required type="text" class="form-control shadow-none bg-light bg-opacity-50">
+                    </div>
+                    <div class="mt-3">
+                        <label class="form-label fw-bold">Email</label>
+                        <input name="email" required type="email" class="form-control shadow-none bg-light bg-opacity-50">
+                    </div>
+                    <div class="mt-3">
+                        <label class="form-label fw-bold">Tiêu đề</label>
+                        <input name="subject" required type="text" class="form-control shadow-none bg-light bg-opacity-50">
+                    </div>
+                    <div class="mt-3">
+                        <label class="form-label fw-bold">Nội dung</label>
+                        <textarea name="message" required class="form-control shadow-none bg-light bg-opacity-50" rows="5" style="resize: none;"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-dark custom-bg mt-4 shadow-none w-100 fw-bold py-2">GỬI NGAY</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/footer :: user-footer}"></div>
+
+</body>
+</html>

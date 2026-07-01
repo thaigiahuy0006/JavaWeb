@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xác nhận Đặt Tour - VietChill</title>
+
+    <th:block th:replace="~{fragments/links :: user-links}"></th:block>
+</head>
+
+<body class="bg-light">
+
+<div th:replace="~{fragments/header :: user-header}"></div>
+
+<div class="container">
+    <div class="row">
+        <div class="col-12 my-5 mb-4 px-4" style="padding-top: 80px;">
+            <h2 class="fw-bold h-font">XÁC NHẬN ĐẶT TOUR</h2>
+            <div style="font-size: 14px;">
+                <a th:href="@{/}" class="text-secondary text-decoration-none">Trang chủ</a>
+                <span class="text-secondary"> > </span>
+                <a th:href="@{/tours}" class="text-secondary text-decoration-none">Tours</a>
+                <span class="text-secondary"> > </span>
+                <a href="#" class="text-secondary text-decoration-none">Xác nhận</a>
+            </div>
+        </div>
+
+        <div class="col-lg-7 col-md-12 px-4">
+            <div class="card p-3 shadow-sm rounded">
+                <img th:src="@{'/images/tours/' + ${tour.thumbnail}}" class="img-fluid rounded mb-3" style="max-height: 400px; object-fit: cover;">
+
+                <h4 class="fw-bold" th:text="${tour.name}">Tên Tour</h4>
+                <h5 class="fw-bold text-warning mb-3" th:text="${#numbers.formatInteger(tour.price, 0, 'POINT')} + ' VND'">Giá tiền</h5>
+
+                <div class="mb-3">
+                    <span class="badge bg-light text-dark fs-6"><i class="bi bi-clock"></i> <span th:text="${tour.duration}">Thời gian</span></span>
+                </div>
+
+                <p class="text-secondary">
+                    Vui lòng kiểm tra kỹ thông tin tour trước khi tiến hành xác nhận đặt chỗ.
+                    Sau khi đặt thành công, bộ phận CSKH của VietChill sẽ liên hệ với bạn để hoàn tất thủ tục.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-lg-5 col-md-12 px-4 mt-4 mt-lg-0">
+            <div class="card mb-4 border-0 shadow-sm rounded-3">
+                <div class="card-body">
+                    <form id="booking_form" th:action="@{/pay_now}" method="POST">
+                        <h6 class="mb-3 fw-bold">THÔNG TIN ĐẶT CHỖ</h6>
+
+                        <input type="hidden" name="tour_id" th:value="${tour.id}">
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Họ và tên</label>
+                                <input name="user_name" type="text" class="form-control shadow-none" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Số điện thoại</label>
+                                <input name="phonenum" type="number" class="form-control shadow-none" required>
+                            </div>
+                            <div class="col-12 mb-3">
+                                <label class="form-label fw-bold">Địa chỉ</label>
+                                <textarea name="address" class="form-control shadow-none" rows="2" required></textarea>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Ngày khởi hành</label>
+                                <input name="start_date" type="date" class="form-control shadow-none" required>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label fw-bold">Số lượng người</label>
+                                <input name="num_people" type="number" min="1" value="1" onchange="calc_total()" class="form-control shadow-none" required>
+                            </div>
+                            <div class="col-12 border-top pt-3">
+                                <h5 class="mb-3 text-danger fw-bold" id="pay_info" th:text="'Tổng tiền: ' + ${#numbers.formatInteger(tour.price, 0, 'POINT')} + ' VND'">Tổng tiền: 0 VND</h5>
+
+                                <button name="pay_now" type="submit" class="btn w-100 text-white custom-bg shadow-none mb-1 fw-bold fs-5 py-2">Xác nhận Đặt Tour</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div th:replace="~{fragments/footer :: user-footer}"></div>
+
+<script th:inline="javascript">
+    let booking_form = document.getElementById('booking_form');
+    let pay_info = document.getElementById('pay_info');
+
+    // Lấy giá tiền trực tiếp từ biến Java truyền xuống
+    let price = /*[[${tour.price}]]*/ 0;
+
+    function calc_total() {
+        let num = booking_form.elements['num_people'].value;
+        if (num > 0) {
+            let total = num * price;
+            // Format lại số cho đẹp (vd: 1.500.000)
+            pay_info.innerText = "Tổng tiền: " + total.toLocaleString('vi-VN') + " VND";
+        }
+    }
+</script>
+</body>
+</html>

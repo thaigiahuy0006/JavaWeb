@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <th:block th:replace="~{admin/fragments :: admin-links}"></th:block>
+</head>
+<body class="bg-light">
+<div th:replace="~{admin/fragments :: admin-header}"></div>
+
+<div class="container-fluid" id="main-content">
+    <div class="row">
+        <div class="col-lg-10 ms-auto p-4 overflow-hidden">
+            <h3 class="mb-4">THỐNG KÊ TỔNG QUAN</h3>
+            <div class="row mb-4">
+                <div class="col-md-3 mb-4"><div class="card text-center text-primary p-3 shadow-sm border-0"><h6>Đơn Đang Chờ</h6><h1 th:text="${totalPending}">0</h1></div></div>
+                <div class="col-md-3 mb-4"><div class="card text-center text-success p-3 shadow-sm border-0"><h6>Tổng Doanh Thu</h6><h4 th:text="${#numbers.formatDecimal(totalRevenue, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">0 VNĐ</h4></div></div>
+                <div class="col-md-3 mb-4"><div class="card text-center text-warning p-3 shadow-sm border-0"><h6>Người Dùng</h6><h1 th:text="${totalUsers}">0</h1></div></div>
+                <div class="col-md-3 mb-4"><div class="card text-center text-danger p-3 shadow-sm border-0"><h6>Tin Nhắn</h6><h1 th:text="${totalQueries}">0</h1></div></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<th:block th:replace="~{admin/fragments :: admin-scripts}"></th:block>
+</body>
+</html>

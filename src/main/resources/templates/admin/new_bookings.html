@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý Đơn đặt Tour - Admin</title>
+    <th:block th:replace="~{admin/fragments :: admin-links}"></th:block>
+</head>
+<body class="bg-light">
+<div th:replace="~{admin/fragments :: admin-header}"></div>
+
+<div class="container-fluid" id="main-content">
+    <div class="row">
+        <div class="col-lg-10 ms-auto p-4 overflow-hidden">
+            <h3 class="mb-4">QUẢN LÝ ĐẶT TOUR MỚI</h3>
+
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body">
+
+                    <form th:action="@{/admin/new_bookings}" method="GET" class="text-end mb-4">
+                        <input type="text" name="search" th:value="${search}" class="form-control shadow-none w-25 ms-auto" placeholder="Tìm kiếm..">
+                    </form>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover border align-middle" style="min-width: 1200px;">
+                            <thead>
+                            <tr class="bg-dark text-light">
+                                <th>#</th>
+                                <th>Người đặt</th>
+                                <th>Chi tiết Tour</th>
+                                <th>Giá</th>
+                                <th>Hành động</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="item, iStat : ${bookingList}">
+                                <td th:text="${iStat.count}">1</td>
+                                <td>
+                                    <span class="badge bg-primary" th:text="'Order ID: ' + ${item.order.orderId}"></span><br>
+                                    <b th:text="'Tên: ' + ${item.detail.userName}"></b><br>
+                                    <b th:text="'SĐT: ' + ${item.detail.phonenum}"></b>
+                                </td>
+                                <td>
+                                    <b th:text="'Tour: ' + ${item.detail.tourName}"></b><br>
+                                    <b th:text="'Ngày đi: ' + ${item.order.startDate}"></b>
+                                </td>
+                                <td>
+                                    <b th:text="'Tổng tiền: ' + ${#numbers.formatDecimal(item.detail.totalPay, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'"></b><br>
+                                    <span th:class="${item.order.bookingStatus == 'booked' ? 'badge bg-success' : (item.order.bookingStatus == 'pending' ? 'badge bg-warning text-dark' : 'badge bg-danger')}"
+                                          th:text="${item.order.bookingStatus}"></span>
+                                </td>
+                                <td>
+                                    <button th:if="${item.order.bookingStatus == 'booked'}" type="button" class="btn btn-info text-dark btn-sm fw-bold shadow-none">
+                                        <i class="bi bi-check-circle"></i> Hoàn tất
+                                    </button>
+
+                                    <form th:if="${item.order.bookingStatus == 'pending'}" th:action="@{/admin/bookings/cancel}" method="POST" class="d-inline" onsubmit="return confirm('Bạn có chắc chắn muốn hủy đơn này?');">
+                                        <input type="hidden" name="booking_id" th:value="${item.order.bookingId}">
+                                        <button type="submit" class="btn btn-danger btn-sm fw-bold shadow-none">
+                                            <i class="bi bi-trash"></i> Hủy
+                                        </button>
+                                    </form>
+
+                                    <button th:if="${item.order.bookingStatus == 'cancelled'}" type="button" class="btn btn-outline-secondary btn-sm fw-bold shadow-none" disabled>
+                                        Đã hủy
+                                    </button>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<th:block th:replace="~{admin/fragments :: admin-scripts}"></th:block>
+</body>
+</html>

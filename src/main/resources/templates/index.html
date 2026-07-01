@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VietChill</title>
+
+    <th:block th:replace="~{fragments/links :: user-links}"></th:block>
+
+    <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #2ec1ac;
+        }
+
+        html {
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        .section-page {
+            height: 100vh;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            scroll-snap-align: start;
+            scroll-snap-stop: always;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .hero-section { background-color: #000; }
+
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.35);
+            z-index: 1;
+        }
+
+        .hero-content {
+            z-index: 2;
+            text-align: center;
+            color: white;
+            position: relative;
+            margin-top: -80px;
+        }
+
+        .wind-title {
+            font-family: 'Kaushan Script', cursive;
+            font-size: 8rem;
+            margin-bottom: 0;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+            line-height: 1;
+        }
+
+        .wind-subtitle {
+            font-family: 'Kaushan Script', cursive;
+            font-size: 2rem;
+            margin-top: 10px;
+            font-weight: 300;
+        }
+
+        .intro-section { background-image: url('/images/banner/mountain.jpg'); }
+        .highlight-section { background-image: url('/images/banner/mountain1.jpg'); }
+        .tour-section { background-image: url('/images/banner/bien.jpg'); }
+        .team-section { background-image: url('/images/banner/hoianbanner.jpg'); }
+
+        .common-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            padding: 0 50px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            padding: 30px 15px;
+            height: 100%;
+            text-align: center;
+            color: white;
+            transition: transform 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .glass-card i { font-size: 3.5rem; margin-bottom: 15px; display: block; }
+        .glass-card h5 { font-size: 1.3rem; margin-bottom: 10px; }
+        .glass-card p { font-size: 0.9rem; }
+
+        .section-title {
+            font-family: 'Kaushan Script', cursive;
+            text-align: center;
+            font-size: 4rem;
+            color: white;
+            margin-bottom: 50px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        .tour-card-new {
+            border: none;
+            border-radius: 20px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: 0.3s;
+            height: 100%;
+        }
+
+        .tour-card-new:hover {
+            transform: scale(1.03);
+            z-index: 3;
+        }
+
+        .tour-card-new .btn-custom {
+            background-color: white;
+            color: black;
+            border-radius: 30px;
+            font-weight: bold;
+            padding: 8px 20px;
+            transition: 0.3s;
+        }
+
+        .tour-card-new .btn-custom:hover {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+        }
+
+        .staff-avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid white;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        footer { scroll-snap-align: end; }
+
+        @media screen and (max-width: 991px) {
+            .wind-title { font-size: 4rem; }
+            .section-page { height: auto; min-height: 100vh; padding: 100px 0; }
+            .hero-section { height: 100vh; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: user-header}"></div>
+
+<div class="hero-section section-page">
+    <video autoplay muted loop playsinline class="hero-video">
+        <source th:src="@{/images/banner/video_forest.mp4}" type="video/mp4">
+    </video>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <h1 class="wind-title">VietChill</h1>
+        <p class="wind-subtitle">Khám phá Miền Trung vẻ đẹp trong từng phong tục</p>
+    </div>
+</div>
+
+<div class="intro-section section-page">
+    <div class="common-overlay"></div>
+    <div class="content-wrapper container-fluid px-5">
+        <h2 class="section-title">Giới thiệu về VietChill Travel</h2>
+
+        <div class="row g-4 justify-content-center">
+
+            <div class="col-xl-2 col-lg-4 col-md-6">
+                <div class="glass-card">
+                    <i class="bi bi-eye text-warning"></i>
+                    <h5 class="fw-bold text-uppercase">Tầm Nhìn</h5>
+                    <p>Kết nối con người với thiên nhiên và văn hóa bản địa.</p>
+                </div>
+            </div>
+
+            <div class="col-xl-2 col-lg-4 col-md-6">
+                <div class="glass-card">
+                    <i class="bi bi-bullseye text-danger"></i>
+                    <h5 class="fw-bold text-uppercase">Sứ Mệnh</h5>
+                    <p>Mang đến những trải nghiệm du lịch tuyệt vời và đáng nhớ.</p>
+                </div>
+            </div>
+
+            <div class="col-xl-2 col-lg-4 col-md-6">
+                <div class="glass-card">
+                    <i class="bi bi-gem text-info"></i>
+                    <h5 class="fw-bold text-uppercase">Giá Trị</h5>
+                    <p>Tận tâm, chuyên nghiệp và luôn đặt khách hàng làm trọng tâm.</p>
+                </div>
+            </div>
+
+            <div class="col-xl-2 col-lg-4 col-md-6">
+                <div class="glass-card">
+                    <i class="bi bi-shield-check text-success"></i>
+                    <h5 class="fw-bold text-uppercase">Chất Lượng</h5>
+                    <p>Cam kết dịch vụ hoàn hảo và an toàn tuyệt đối cho du khách.</p>
+                </div>
+            </div>
+
+            <div class="col-xl-2 col-lg-4 col-md-6">
+                <div class="glass-card">
+                    <i class="bi bi-people-fill text-primary"></i>
+                    <h5 class="fw-bold text-uppercase">Đồng Hành</h5>
+                    <p>Cùng bạn tạo nên những kỷ niệm đẹp trên mọi nẻo đường.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="highlight-section section-page">
+    <div class="common-overlay" style="background: linear-gradient(to right, rgba(0,0,0,0.9), rgba(0,0,0,0.3));"></div>
+    <div class="content-wrapper container">
+        <h2 class="section-title">Nội dung nổi bật</h2>
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-5 mb-lg-0 text-white pe-lg-5">
+                <h3 class="fw-bold fst-italic display-4 mb-4" style="font-family: 'Kaushan Script', cursive;">Làng nghề gốm Thanh Hà</h3>
+                <p class="fs-5 lh-lg">
+                    Làng gốm Thanh Hà nằm bên dòng sông Thu Bồn thơ mộng, cách phố cổ Hội An 3km...
+                </p>
+                <a th:href="@{/khampha_details(id=6)}" class="btn btn-outline-light rounded-pill px-5 py-3 mt-4 fw-bold fs-5">Xem chi tiết</a>
+            </div>
+            <div class="col-lg-6">
+                <div class="row g-4">
+                    <div class="col-6">
+                        <img th:src="@{/images/banner/gom1.jpg}" class="img-fluid rounded-3 shadow-lg w-100" style="height: 350px; object-fit: cover;">
+                    </div>
+                    <div class="col-6 mt-5">
+                        <img th:src="@{/images/banner/gom2.jpg}" class="img-fluid rounded-3 shadow-lg w-100" style="height: 350px; object-fit: cover;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="tour-section section-page">
+    <div class="common-overlay" style="background: rgba(0,0,0,0.2);"></div>
+    <div class="content-wrapper container">
+        <h2 class="section-title">Các tour nổi bật</h2>
+        <div class="row g-4">
+
+            <div class="col-lg-4 col-md-6" th:each="tour : ${tours}">
+                <div class="card tour-card-new h-100 position-relative">
+                    <img th:src="@{'/images/tours/' + ${tour.thumbnail}}" class="card-img-top" style="height: 400px; object-fit: cover;">                    <div class="card-img-overlay d-flex flex-column justify-content-end p-4 text-white" style="background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.5) 50%, transparent 100%);">
+                        <h3 class="card-title fw-bold mb-2" th:text="${tour.name}">Tên Tour</h3>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="badge bg-light text-dark"><i class="bi bi-clock"></i> <span th:text="${tour.duration}">3 ngày 2 đêm</span></span>
+                            <span class="fw-bold text-warning fs-5" th:text="${#numbers.formatInteger(tour.price, 0, 'POINT')} + ' VND'">1.500.000 VND</span>
+                        </div>
+                        <a th:href="@{/tour_details(id=${tour.id})}" class="btn btn-custom w-100 py-2">Xem chi tiết</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="text-center mt-5">
+            <a th:href="@{/tours}" class="btn btn-outline-light rounded-pill px-5 py-3 fw-bold fs-5 border-2">Xem tất cả Tour</a>
+        </div>
+    </div>
+</div>
+
+<div class="team-section section-page">
+    <div class="common-overlay"></div>
+    <div class="content-wrapper container">
+        <h2 class="section-title">Đội ngũ dẫn tour đáng tin cậy</h2>
+
+        <div class="row g-4 justify-content-center">
+
+            <!-- Thành viên 1 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="glass-card">
+                    <!-- Bạn có thể thay đổi link ảnh ở src dưới đây nếu có ảnh khác nhé -->
+                    <img th:src="@{/images/users/default.jpg}" alt="Thái Gia Huy" class="staff-avatar">
+                    <h4 class="fw-bold mb-2">Thái Gia Huy</h4>
+                    <p class="text-warning fw-bold mb-3">Hướng dẫn viên</p>
+                    <p class="fst-italic">"Sự hài lòng của khách hàng là niềm vui của tôi."</p>
+                </div>
+            </div>
+
+            <!-- Thành viên 2 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="glass-card">
+                    <img th:src="@{/images/users/default.jpg}" alt="Nguyễn Văn Khôi" class="staff-avatar">
+                    <h4 class="fw-bold mb-2">Nguyễn Văn Khôi</h4>
+                    <p class="text-warning fw-bold mb-3">Điều hành tour</p>
+                    <p class="fst-italic">"Yêu thích khám phá những cung đường mới."</p>
+                </div>
+            </div>
+
+            <!-- Thành viên 3 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="glass-card">
+                    <img th:src="@{/images/users/default.jpg}" alt="Đặng Công Khánh Hòa" class="staff-avatar">
+                    <h4 class="fw-bold mb-2">Đặng Công Khánh Hòa</h4>
+                    <p class="text-warning fw-bold mb-3">Hỗ trợ viên</p>
+                    <p class="fst-italic">"Luôn sẵn sàng lắng nghe và hỗ trợ bạn 24/7."</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/footer :: user-footer}"></div>
+
+</body>
+</html>

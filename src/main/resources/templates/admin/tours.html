@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý Tour</title>
+    <th:block th:replace="~{admin/fragments :: admin-links}"></th:block>
+</head>
+<body class="bg-light">
+<div th:replace="~{admin/fragments :: admin-header}"></div>
+
+<div class="container-fluid" id="main-content">
+    <div class="row">
+        <div class="col-lg-10 ms-auto p-4 overflow-hidden">
+            <h3 class="mb-4">QUẢN LÝ TOUR DU LỊCH</h3>
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body">
+
+                    <div class="text-end mb-4">
+                        <button type="button" class="btn btn-dark btn-sm shadow-none" data-bs-toggle="modal" data-bs-target="#add-tour">
+                            <i class="bi bi-plus-square"></i> Thêm Tour
+                        </button>
+                    </div>
+
+                    <div class="table-responsive-lg" style="height: 450px; overflow-y: auto;">
+                        <table class="table table-hover border text-center align-middle">
+                            <thead class="sticky-top bg-dark text-light">
+                            <tr>
+                                <th scope="col">#</th>
+                                <th scope="col">Tên Tour</th>
+                                <th scope="col">Địa điểm</th>
+                                <th scope="col">Thời gian</th>
+                                <th scope="col">Giá</th>
+                                <th scope="col">Trạng thái</th>
+                                <th scope="col">Hành động</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="tour, iStat : ${tours}">
+                                <td th:text="${iStat.count}">1</td>
+                                <td th:text="${tour.name}">Tên</td>
+                                <td th:text="${tour.location}">Địa điểm</td>
+                                <td th:text="${tour.duration}">Thời gian</td>
+                                <td th:text="${#numbers.formatDecimal(tour.price, 0, 'COMMA', 0, 'POINT')}">Giá</td>
+                                <td>
+                                    <form th:action="@{/admin/tours/toggle}" method="POST" class="d-inline">
+                                        <input type="hidden" name="tour_id" th:value="${tour.id}">
+                                        <input type="hidden" name="status" th:value="${tour.status == 1 ? 0 : 1}">
+                                        <button type="submit" th:class="${tour.status == 1 ? 'btn btn-dark btn-sm shadow-none' : 'btn btn-warning btn-sm shadow-none'}" th:text="${tour.status == 1 ? 'Hiện' : 'Ẩn'}"></button>
+                                    </form>
+                                </td>
+                                <td>
+                                    <a th:href="@{/admin/tours/images(id=${tour.id})}" class="btn btn-info btn-sm shadow-none me-1 text-white" title="Quản lý ảnh">
+                                        <i class="bi bi-images"></i>
+                                    </a>                                    <form th:action="@{/admin/tours/delete}" method="POST" class="d-inline" onsubmit="return confirm('Bạn có chắc muốn xóa Tour này?');">
+                                        <input type="hidden" name="tour_id" th:value="${tour.id}">
+                                        <button type="submit" class="btn btn-danger btn-sm shadow-none"><i class="bi bi-trash"></i></button>
+                                    </form>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="add-tour" data-bs-backdrop="static" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <form th:action="@{/admin/tours/add}" method="POST">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Thêm Tour Du Lịch</h5>
+                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Tên Tour</label>
+                        <input type="text" name="name" class="form-control shadow-none" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Địa Điểm</label>
+                        <input type="text" name="location" class="form-control shadow-none" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Giá Tiền (VNĐ)</label>
+                        <input type="number" name="price" class="form-control shadow-none" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Thời Gian</label>
+                        <input type="text" name="duration" class="form-control shadow-none" required>
+                    </div>
+                    <div class="col-12 mb-3">
+                        <label class="form-label fw-bold">Mô Tả</label>
+                        <textarea name="desc" rows="4" class="form-control shadow-none" required></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="reset" class="btn text-secondary shadow-none" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn custom-bg text-white shadow-none">LƯU</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<th:block th:replace="~{admin/fragments :: admin-scripts}"></th:block>
+</body>
+</html>

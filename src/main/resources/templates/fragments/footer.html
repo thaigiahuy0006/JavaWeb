@@ -1,0 +1,104 @@
+<div th:fragment="user-footer" xmlns:th="http://www.thymeleaf.org">
+    <div class="container-fluid bg-white mt-5 shadow-sm border-top">
+        <div class="row">
+            <div class="col-lg-4 p-4">
+                <h3 class="h-font fw-bold fs-3 mb-2 text-dark">VietChill</h3>
+                <p class="text-secondary">
+                    Hệ thống đặt tour du lịch hàng đầu miền Trung, mang đến cho bạn những trải nghiệm chân thực và văn hóa bản địa độc đáo.
+                </p>
+            </div>
+
+            <div class="col-lg-4 p-4">
+                <h5 class="mb-3 fw-bold text-dark">Liên kết nhanh</h5>
+                <a th:href="@{/}" class="d-inline-block mb-2 text-secondary text-decoration-none hover-primary">Trang chủ</a> <br>
+                <a th:href="@{/tours}" class="d-inline-block mb-2 text-secondary text-decoration-none hover-primary">Danh sách Tour</a> <br>
+                <a th:href="@{/kham-pha}" class="d-inline-block mb-2 text-secondary text-decoration-none hover-primary">Khám phá</a> <br>
+                <a th:href="@{/about}" class="d-inline-block mb-2 text-secondary text-decoration-none hover-primary">Về chúng tôi</a> <br>
+                <a th:href="@{/contact}" class="d-inline-block mb-2 text-secondary text-decoration-none hover-primary">Liên hệ</a>
+            </div>
+
+            <div class="col-lg-4 p-4">
+                <h5 class="mb-3 fw-bold text-dark">Theo dõi chúng tôi</h5>
+                <a href="#" class="d-inline-block text-secondary text-decoration-none mb-2 hover-primary">
+                    <i class="bi bi-facebook me-1 text-primary"></i> Facebook
+                </a><br>
+                <a href="#" class="d-inline-block text-secondary text-decoration-none mb-2 hover-primary">
+                    <i class="bi bi-instagram me-1 text-danger"></i> Instagram
+                </a><br>
+                <a href="#" class="d-inline-block text-secondary text-decoration-none hover-primary">
+                    <i class="bi bi-youtube me-1 text-danger"></i> YouTube
+                </a><br>
+            </div>
+        </div>
+    </div>
+
+    <h6 class="text-center bg-dark text-white p-3 m-0">© 2026 VietChill - Designed with passion.</h6>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous">
+    </script>
+
+    <style>
+        .hover-primary:hover { color: #2ec1ac !important; transition: 0.3s; }
+        .custom-alert { position: fixed; top: 20px; right: 20px; z-index: 9999; }
+    </style>
+
+    <script>
+        // 1. Hàm tạo bảng thông báo bật lên góc phải màn hình
+        function showAlert(type, msg) {
+            let bs_class = (type === 'success') ? 'alert-success' : 'alert-danger';
+            let icon = (type === 'success') ? 'bi-check-circle-fill' : 'bi-exclamation-triangle-fill';
+
+            let element = document.createElement('div');
+            element.innerHTML = `
+              <div class="alert ${bs_class} alert-dismissible fade show shadow" role="alert">
+                <i class="bi ${icon} me-2"></i>
+                <strong class="me-3">${msg}</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+              </div>
+            `;
+
+            document.body.append(element);
+            element.classList.add('custom-alert');
+
+            // Tự động tắt sau 4 giây
+            setTimeout(() => {
+                if (document.body.contains(element)) element.remove();
+            }, 4000);
+        }
+
+        // 2. Kiểm tra thanh URL (để bắt thông báo từ Controller trả về)
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+
+            // Xử lý báo lỗi
+            if(urlParams.has('error')) {
+                let errorType = urlParams.get('error');
+                if(errorType === 'pass_mismatch') showAlert('error', 'Mật khẩu xác nhận không khớp!');
+                else if(errorType === 'email_exists') showAlert('error', 'Email này đã có người sử dụng!');
+                else if(errorType === 'login_failed') showAlert('error', 'Sai Email hoặc Mật khẩu!');
+            }
+
+            // Xử lý báo thành công
+            if(urlParams.has('success')) {
+                let successType = urlParams.get('success');
+                if(successType === 'register_ok') showAlert('success', 'Đăng ký thành công! Hãy đăng nhập.');
+            }
+
+            // Đổi màu menu đang chọn (Active)
+            setActive();
+        };
+
+        // 3. Hàm kích hoạt sáng màu cho menu hiện tại
+        function setActive() {
+            let a_tags = document.querySelectorAll('#nav-bar a');
+            let currentUrl = window.location.href.split('?')[0]; // Cắt bỏ phần ?error=...
+
+            a_tags.forEach(tag => {
+                if(tag.href === currentUrl || (currentUrl === 'http://localhost:8080/' && tag.getAttribute('href') === '/')) {
+                    tag.classList.add('active');
+                }
+            });
+        }
+    </script>
+</div>

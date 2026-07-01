@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <th:block th:replace="~{fragments/links :: user-links}"></th:block>
+    <title>Hồ sơ cá nhân - VietChill</title>
+</head>
+
+<body class="bg-light">
+
+<div th:replace="~{fragments/header :: user-header}"></div>
+
+<div class="container">
+    <div class="row">
+        <div class="col-12 my-5 px-4" style="padding-top: 80px;">
+            <h2 class="fw-bold">Thông tin của tôi</h2>
+            <div style="font-size: 14px;">
+                <a th:href="@{/}" class="text-secondary text-decoration-none">Trang chủ</a>
+                <span class="text-secondary"> > </span>
+                <span class="text-secondary">Hồ sơ cá nhân</span>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-5 px-4">
+            <div class="bg-white p-3 p-md-4 rounded shadow-sm text-center">
+                <form th:action="@{/profile/avatar}" method="POST" enctype="multipart/form-data">
+                    <h5 class="mb-3 fw-bold">Ảnh đại diện</h5>
+                    <img th:src="@{'/images/users/' + ${user.profile}}" class="img-fluid rounded-circle mb-3 shadow"
+                         style="width: 170px; height: 170px; object-fit: cover;" onerror="this.src='/images/users/default.png'">
+
+                    <div class="mb-3 text-start">
+                        <label class="form-label">Chọn ảnh mới</label>
+                        <input name="profile_img" type="file" accept=".jpg, .jpeg, .png, .webp" class="form-control shadow-none" required>
+                    </div>
+                    <button type="submit" class="btn text-white custom-bg shadow-none w-100 fw-bold">TẢI LÊN</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-md-8 mb-5 px-4">
+            <div class="bg-white p-3 p-md-4 rounded shadow-sm">
+                <form th:action="@{/profile/update}" method="POST">
+                    <h5 class="mb-3 fw-bold">Thông tin cơ bản</h5>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Tên</label>
+                            <input name="name" type="text" th:value="${user.name}" class="form-control shadow-none" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Số điện thoại</label>
+                            <input name="phonenum" type="number" th:value="${user.phonenum}" class="form-control shadow-none" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Ngày tháng năm sinh</label>
+                            <input name="dob" type="date" th:value="${user.dob}" class="form-control shadow-none" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Mã định danh</label>
+                            <input name="pincode" type="number" th:value="${user.pincode}" class="form-control shadow-none" required>
+                        </div>
+                        <div class="col-12 mb-4">
+                            <label class="form-label">Địa chỉ</label>
+                            <textarea name="address" class="form-control shadow-none" rows="2" required th:text="${user.address}"></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn text-white custom-bg shadow-none fw-bold">Lưu thay đổi</button>
+                </form>
+            </div>
+
+            <div class="bg-white p-3 p-md-4 rounded shadow-sm mt-4">
+                <form th:action="@{/profile/password}" method="POST">
+                    <h5 class="mb-3 fw-bold">Đổi mật khẩu</h5>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Mật khẩu mới</label>
+                            <input name="new_pass" type="password" class="form-control shadow-none" required>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <label class="form-label">Xác nhận mật khẩu mới</label>
+                            <input name="confirm_pass" type="password" class="form-control shadow-none" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn text-white custom-bg shadow-none fw-bold">Đổi mật khẩu</button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div th:replace="~{fragments/footer :: user-footer}"></div>
+
+</body>
+</html>

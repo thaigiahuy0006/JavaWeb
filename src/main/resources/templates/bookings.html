@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <th:block th:replace="~{fragments/links :: user-links}"></th:block>
+    <title>Lịch sử đặt Tour - VietChill</title>
+</head>
+
+<body class="bg-light">
+
+<div th:replace="~{fragments/header :: user-header}"></div>
+
+<div class="container">
+    <div class="row">
+        <div class="col-12 my-5 px-4" style="padding-top: 80px;">
+            <h2 class="fw-bold h-font">Lịch sử đặt Tour</h2>
+            <div style="font-size: 14px;">
+                <a th:href="@{/}" class="text-secondary text-decoration-none">Trang chủ</a>
+                <span class="text-secondary"> > </span>
+                <a href="#" class="text-secondary text-decoration-none">Lịch sử</a>
+            </div>
+        </div>
+
+        <div th:each="item : ${bookingList}" class="col-md-4 px-4 mb-4">
+            <div class="bg-white p-3 rounded shadow-sm">
+                <h5 class="fw-bold" th:text="${item.detail.tourName}">Tên Tour</h5>
+                <h6 class="fw-bold text-danger" th:text="${#numbers.formatInteger(item.detail.totalPay, 0, 'POINT')} + ' VND'">Giá tiền</h6>
+
+                <p class="mt-3 mb-2 text-secondary" style="font-size: 14px;">
+                    <b>Ngày khởi hành: </b> <span th:text="${item.order.startDate}"></span> <br>
+                    <b>Số người: </b> <span th:text="${item.detail.numPeople}"></span> <br>
+                    <b>Tên khách: </b> <span th:text="${item.detail.userName}"></span>
+                </p>
+
+                <p class="mb-3 text-secondary" style="font-size: 14px;">
+                    <b>Mã đơn: </b> <span th:text="${item.order.orderId}"></span> <br>
+                    <b>Mã giao dịch: </b> <span th:text="${item.order.transId != null ? item.order.transId : 'Chưa có'}"></span>
+                </p>
+
+                <p class="mb-0">
+                    <span th:if="${item.order.bookingStatus == 'pending'}" class="badge bg-warning text-dark px-3 py-2">Đang chờ xử lý</span>
+                    <span th:if="${item.order.bookingStatus == 'booked'}" class="badge bg-success px-3 py-2">Thành công</span>
+                    <span th:if="${item.order.bookingStatus == 'cancelled'}" class="badge bg-danger px-3 py-2">Đã hủy</span>
+                </p>
+
+                <div th:if="${item.order.bookingStatus == 'pending' or item.order.bookingStatus == 'booked'}" class="mt-3">
+                    <form th:action="@{/cancel_booking}" method="POST" onsubmit="return confirm('Bạn có chắc chắn muốn hủy tour này không?');">
+                        <input type="hidden" name="booking_id" th:value="${item.order.bookingId}">
+                        <button type="submit" class="btn btn-sm btn-outline-danger shadow-none w-100">
+                            Hủy đặt tour
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div th:if="${#lists.isEmpty(bookingList)}" class="col-12 text-center my-5">
+            <div class="alert alert-warning" role="alert">
+                <i class="bi bi-exclamation-circle fs-4"></i><br>
+                Bạn chưa có lịch sử đặt tour nào.
+            </div>
+            <a th:href="@{/tours}" class="btn custom-bg text-white fw-bold">Đi đặt tour ngay</a>
+        </div>
+
+    </div>
+</div>
+
+<div th:replace="~{fragments/footer :: user-footer}"></div>
+
+</body>
+</html>
